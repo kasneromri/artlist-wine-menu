@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artlist Wine Menu | The Digital Cellar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap');
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #0a0505; 
+            color: #f3f4f6;
+        }
+
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .wine-card {
+            background: rgba(25, 10, 10, 0.8);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s ease;
+        }
+
+        .wine-card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px -15px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Wine Type Colors */
+        .bg-wine-red { background: linear-gradient(135deg, #7f1d1d, #450a0a); color: white; }
+        .bg-wine-white { background: linear-gradient(135deg, #fef3c7, #d97706); color: #451a03; }
+        .bg-wine-rose { background: linear-gradient(135deg, #f472b6, #9d174d); color: white; }
+        .bg-wine-sparkling { background: linear-gradient(135deg, #fde68a, #b45309); color: #451a03; }
+        .bg-wine-fortified { background: linear-gradient(135deg, #4c1d95, #2e1065); color: white; }
+        
+        .vintage-text {
+            background: linear-gradient(to right, #fca5a5, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sommelier-portrait {
+            animation: float 6s ease-in-out infinite;
+            box-shadow: 0 0 30px rgba(153, 27, 27, 0.2);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-15px) scale(1.02); }
+        }
+
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .filter-btn {
+            border-color: rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body class="selection:bg-red-900/40">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 px-6 py-6 pointer-events-none">
+        <div class="max-w-7xl mx-auto flex justify-between items-center wine-card rounded-3xl px-8 py-4 pointer-events-auto">
+            <div class="text-2xl font-serif font-bold tracking-tight italic">
+                Artlist<span class="text-red-600">.</span>Wine
+            </div>
+            <div class="hidden md:flex space-x-8 text-xs uppercase tracking-widest font-semibold">
+                <button onclick="filterModels('all')" class="hover:text-red-400 transition">Full Cellar</button>
+                <button onclick="filterModels('video')" class="hover:text-red-400 transition">Video List</button>
+                <button onclick="filterModels('image')" class="hover:text-red-400 transition">Image List</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="pt-48 pb-20 px-6 bg-[radial-gradient(circle_at_50%_50%,rgba(153,27,27,0.1),transparent_70%)]">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12 text-center md:text-left">
+            
+            <!-- Sommelier Section -->
+            <div class="relative flex-shrink-0">
+                <div id="sommelier-container" class="w-56 h-72 md:w-64 md:h-80 rounded-[3rem] overflow-hidden border-2 border-red-900/30 sommelier-portrait bg-slate-900 flex items-center justify-center">
+                    <div id="portrait-loading" class="absolute inset-0 flex flex-col items-center justify-center space-y-2 shimmer">
+                        <div class="w-8 h-8 border-2 border-red-600 border-t-transparent rounded-full animate-spin"></div>
+                        <span id="loading-text" class="text-[10px] uppercase tracking-tighter text-slate-500 font-bold">Summoning Mor...</span>
+                    </div>
+                    <img id="sommelier-img" class="w-full h-full object-cover hidden" alt="Mor our Sommelier">
+                </div>
+                <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-red-600 px-4 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-lg whitespace-nowrap">
+                    Lead Sommelier
+                </div>
+            </div>
+
+            <!-- Header Text -->
+            <div class="flex-1">
+                <span class="text-red-500 font-semibold tracking-widest uppercase text-sm mb-4 block underline decoration-red-900/50 underline-offset-8">Global Harvest 2026</span>
+                <h1 class="text-6xl md:text-8xl font-bold mb-8 leading-tight">
+                    Mor our <br/><span class="vintage-text italic">sommelier.</span>
+                </h1>
+                <p class="text-slate-400 text-lg md:text-xl font-light max-w-xl mx-auto md:mx-0 leading-relaxed">
+                    Our expert sommelier, Mor, has curated a global collection of the finest digital varietals. Explore the terroir of modern AI.
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Models Grid -->
+    <main class="max-w-7xl mx-auto px-6 pb-32">
+        <div id="model-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Content Injected via JS -->
+        </div>
+    </main>
+
+    <footer class="py-20 border-t border-white/5 text-center">
+        <div class="text-2xl font-serif italic mb-4">Artlist Wine Menu</div>
+        <p class="text-slate-600 text-sm tracking-widest uppercase">Curated by Mor & Gemini • 2026</p>
+    </footer>
+
+    <script>
+        const apiKey = ""; // Set by environment
+
+        /**
+         * Robust fetch utility with exponential backoff retries
+         */
+        async function fetchWithRetry(url, options = {}, retries = 5) {
+            let delay = 1000;
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.ok) return await response.json();
+                    
+                    // If we get an error response, we don't return, we loop to retry
+                    const errorText = await response.text();
+                    console.warn(`Attempt ${i + 1} failed with status ${response.status}: ${errorText}`);
+                } catch (err) {
+                    console.warn(`Attempt ${i + 1} failed with error: ${err.message}`);
+                    if (i === retries - 1) throw err;
+                }
+                
+                await new Promise(resolve => setTimeout(resolve, delay));
+                delay *= 2;
+            }
+            throw new Error('All retries failed');
+        }
+
+        async function generateMorPortrait() {
+            const loadingText = document.getElementById('loading-text');
+            const portraitLoading = document.getElementById('portrait-loading');
+            const sommelierImg = document.getElementById('sommelier-img');
+
+            const prompt = "A high-end 3D animated character portrait (Pixar style) of a professional sommelier named Mor. Short dark hair styled back, wearing black-rimmed glasses, a stylish black ribbed jacket, and thin silver necklaces. Mor has a friendly, expert expression and is standing in a luxurious digital wine cellar with soft cinematic lighting.";
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key=${apiKey}`;
+            const options = {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    instances: [{ prompt: prompt }],
+                    parameters: { sampleCount: 1 }
+                })
+            };
+
+            try {
+                const result = await fetchWithRetry(url, options);
+                
+                if (result.predictions && result.predictions[0] && result.predictions[0].bytesBase64Encoded) {
+                    sommelierImg.src = `data:image/png;base64,${result.predictions[0].bytesBase64Encoded}`;
+                    sommelierImg.onload = () => {
+                        sommelierImg.classList.remove('hidden');
+                        portraitLoading.classList.add('hidden');
+                    };
+                } else {
+                    throw new Error('Invalid API response structure');
+                }
+            } catch (err) {
+                console.error("Portrait generation failed after retries:", err);
+                
+                // Final UI Fallback
+                portraitLoading.innerHTML = `
+                    <div class="text-red-500 font-serif text-5xl opacity-50 select-none">M</div>
+                    <span class="text-[8px] uppercase tracking-tighter text-slate-600 font-bold">Offline Selection</span>
+                `;
+            }
+        }
+
+        const models = [
+            { id: 1, name: "Sora Reserve", company: "OpenAI Estates", country: "USA", type: "video", wine: "Cabernet Sauvignon", wineClass: "bg-wine-red", rank: 1, desc: "A robust, heavy-bodied red with massive structure. Defies the laws of gravity with deep notes of temporal consistency and a long, cinematic finish.", notes: "Physics & High Tannins" },
+            { id: 2, name: "GPT Blanc", company: "OpenAI Estates", country: "USA", type: "image", wine: "Sauvignon Blanc", wineClass: "bg-wine-white", rank: 1, desc: "An impeccably dry white with surgical precision. Expect sharp acidity, perfect logical balance, and a bouquet of crystalline typography.", notes: "Logic & Zest" },
+            { id: 3, name: "Veo Oak Aged", company: "Google Vineyards", country: "USA", type: "video", wine: "Chardonnay", wineClass: "bg-wine-white", rank: 2, desc: "A smooth, buttery white with deep integration. Perfectly balanced with a natural audio-sync that lingers beautifully on the palate.", notes: "Golden Harmony" },
+            { id: 4, name: "Midjourney Syrah", company: "Midjourney Artisans", country: "USA", type: "image", wine: "Syrah", wineClass: "bg-wine-red", rank: 2, desc: "An artisanal, unfiltered red. Famous for its deep, soulful color and complex layers of aesthetic texture that evoke an old-world charm.", notes: "Artistic Depth" },
+            { id: 5, name: "Kling Sparkling", company: "ByteDance Cellars", country: "China", type: "video", wine: "Rosé Brut", wineClass: "bg-wine-rose", rank: 3, desc: "A lively, high-energy sparkling rosé. Bubbling with fast-paced motion and a zesty character that finishes quickly and cleanly.", notes: "Motion Effervescence" },
+            { id: 6, name: "Flux Riesling", company: "Black Forest Cooperage", country: "Germany", type: "image", wine: "Riesling", wineClass: "bg-wine-white", rank: 3, desc: "A crisp, complex white from the Rhine. Highly customizable with earthy notes of raw detail and a versatile body that adapts to any palate.", notes: "Raw Detail" },
+            { id: 7, name: "Runway Millésime", company: "Runway Reserve", country: "USA", type: "video", wine: "Pinot Noir", wineClass: "bg-wine-red", rank: 4, desc: "A sophisticated filmmaker's choice. Delicate notes of localized control and a velvet mouthfeel that allows for precise pixel manipulation.", notes: "Elegant Control" },
+            { id: 8, name: "Firefly Organic", company: "Adobe Orchards", country: "USA", type: "image", wine: "Pinot Grigio", wineClass: "bg-wine-white", rank: 4, desc: "A fully organic, commercially certified vintage. Clean, reliable, and perfectly suited for pairings with professional corporate suites.", notes: "Commercial Purity" },
+            { id: 9, name: "Luma Dream Oak", company: "Luma Distilleries", country: "USA", type: "video", wine: "Merlot", wineClass: "bg-wine-red", rank: 5, desc: "An atmospheric red aged in architectural oak. Deeply immersive with hauntingly realistic notes of environmental depth.", notes: "Environmental Oak" },
+            { id: 10, name: "Ideogram Graphic Sec", company: "Ideogram Maison", country: "Canada", type: "image", wine: "Gewürztraminer", wineClass: "bg-wine-white", rank: 5, desc: "A bold, aromatic white. Sharp, geometric structure with bold, upfront fruitiness in logo and poster layouts.", notes: "Graphic Aroma" },
+            { id: 11, name: "Seedance Rosé", company: "ByteDance Cellars", country: "China", type: "video", wine: "Grenache Rosé", wineClass: "bg-wine-rose", rank: 6, desc: "An approachable, easy-drinking pink. Light on tannins, heavy on style, and perfect for casual, animated daily consumption.", notes: "Stylized Ease" },
+            { id: 12, name: "Recraft Chenin", company: "Recraft Studio", country: "UK", type: "image", wine: "Chenin Blanc", wineClass: "bg-wine-white", rank: 6, desc: "A lean, steely white with high minerality. Perfectly suited for crisp illustrations and clean, consistent icon pairings.", notes: "Steely Precision" },
+            { id: 13, name: "Pika Grenache", company: "Pika Vintners", country: "USA", type: "video", wine: "Grenache", wineClass: "bg-wine-red", rank: 7, desc: "A playful, experimental varietal. Notes of quirky style transfer and a short, punchy finish ideal for digital memes.", notes: "Playful Tang" },
+            { id: 14, name: "Claude Rose", company: "Anthropic Gardens", country: "USA", type: "image", wine: "Provence Rosé", wineClass: "bg-wine-rose", rank: 7, desc: "A delicate, balanced rose. Harvested with strict ethical standards, offering a neutral, soft profile with zero bitterness.", notes: "Ethical Balance" },
+            { id: 15, name: "LTX Mediterranean", company: "Lightricks Cellars", country: "Israel", type: "video", wine: "Mourvèdre", wineClass: "bg-wine-red", rank: 8, desc: "A complex, multi-layered blend that tells a story. Notes of storyboard continuity and a long, cinematic narrative arc.", notes: "Story Arc" },
+            { id: 16, name: "Stable Diffusion Wild", company: "Stability Open-Source", country: "UK", type: "image", wine: "Pet-Nat", wineClass: "bg-wine-sparkling", rank: 8, desc: "A wild, natural sparkling wine. Unpredictable, powerful, and meant for the connoisseur who prefers to ferment their own models.", notes: "Unfiltered Power" },
+            { id: 17, name: "Hailuo Noir", company: "MiniMax Vineyards", country: "China", type: "video", wine: "Pinot Noir", wineClass: "bg-wine-red", rank: 9, desc: "A red with incredible emotional depth. Delicate notes of facial nuance and human expression that feel remarkably vintage.", notes: "Emotional Depth" },
+            { id: 18, name: "Canva Moscato", company: "Canva Cooperative", country: "Australia", type: "image", wine: "Moscato", wineClass: "bg-wine-white", rank: 9, desc: "The ultimate 'house white.' Smooth, accessible, and designed to be enjoyed by everyone regardless of their design palate.", notes: "High Accessibility" },
+            { id: 19, name: "Synthesia Brut", company: "Synthesia Estates", country: "UK", type: "video", wine: "Prosecco", wineClass: "bg-wine-sparkling", rank: 10, desc: "A professional, structured sparkling wine. Ideal for corporate toasts and personalized messages with a crisp, realistic finish.", notes: "Corporate Crisp" },
+            { id: 20, name: "Leonardo Tawny", company: "Leonardo Labs", country: "Australia", type: "image", wine: "Tawny Port", wineClass: "bg-wine-fortified", rank: 10, desc: "A rich, fortified dessert wine. Dense with detail, perfect for finishing off high-quality creative projects with a golden glow.", notes: "Rich Texture" }
+        ];
+
+        function renderGrid(data) {
+            const grid = document.getElementById('model-grid');
+            grid.innerHTML = data.map(model => `
+                <div class="wine-card p-8 rounded-[2rem]">
+                    <div class="flex justify-between items-center mb-6">
+                        <div class="flex flex-col">
+                            <span class="text-[10px] font-bold px-3 py-1 rounded-full tracking-widest uppercase mb-2 inline-block w-fit ${model.wineClass}">
+                                ${model.wine}
+                            </span>
+                            <span class="text-slate-500 text-[10px] uppercase tracking-widest font-bold">${model.type} • ${model.country}</span>
+                        </div>
+                        <span class="text-white/20 font-serif italic text-xl">#${model.rank}</span>
+                    </div>
+                    
+                    <h3 class="text-3xl font-bold mb-1">${model.name}</h3>
+                    <p class="text-red-500/80 text-[10px] tracking-[0.2em] uppercase mb-6 font-bold">${model.company}</p>
+                    
+                    <p class="text-slate-400 text-sm leading-relaxed mb-8 italic font-light">
+                        "${model.desc}"
+                    </p>
+                    
+                    <div class="pt-6 border-t border-white/5 flex justify-between items-center">
+                        <span class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Tasting Notes</span>
+                        <span class="text-xs font-serif italic text-slate-300">${model.notes}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterModels(category) {
+            if (category === 'all') {
+                renderGrid(models);
+            } else {
+                const filtered = models.filter(m => m.type === category);
+                renderGrid(filtered);
+            }
+        }
+
+        window.onload = () => {
+            renderGrid(models);
+            generateMorPortrait();
+        };
+    </script>
+</body>
+</html>
